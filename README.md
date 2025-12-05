@@ -1,68 +1,59 @@
-<p align="center"><img width="100" src="https://sandbox.ipaymu.com/asset/images/logo-ipaymu/ipaymu-text-plus-blue.png"></p>
-
-iPaymu&nbsp; Wordpress Payment Gateway Plugin
-
-Contributors: iPaymu Development Team<br>
-Tags: iPaymu, payment gateway, payment processor, payment gateway indonesia, pembayaran virtual account, pembayaran qris, pembayaran indomaret, pembayaran alfamart, pembayaran kartu kredit.<br>
-Requires at least: 6.3<br>
-Tested up to: 8.6.1<br>
-Requires PHP: 7.4<br>
-Stable tag: 2.0.0<br>
-License: GPL v2 or later<br>
+=== iPaymu Payment Gateway ===
+Contributors: ipaymu
+Tags: payment, payment-gateway, indonesia, ecommerce, checkout
+Requires at least: 6.0
+Requires PHP: 7.4
+Tested up to: 6.5
+Stable tag: 2.0.1
+License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-This is the official extension to receive payments using iPaymu Indonesia Payment Gateway.
+Official iPaymu Payment Gateway for WooCommerce. Supports VA, QRIS, Retail, Direct Debit, and Credit Card payments.
 
-### Description
+== Description ==
 
-The iPaymu Payment Gateway extension for WooCommerce enables you to accept payments including Subscriptions, Deposits & Pre-Orders via one of Indonesia most popular payment gateways.
+This plugin integrates the iPaymu Indonesia payment system into WooCommerce.
+It supports Virtual Account, QRIS, Minimarket Retail, Direct Debit, Credit Card, and other payment channels.
 
-### Installation
+To use this plugin you must have a registered iPaymu account with your VA and API Key.
 
-1. [Download](../../archive/master.zip) the plugin from this repository.
-2. Extract the plugin.
-3. Using an FTP program, or your hosting control panel, upload the unzipped plugin folder to your WordPress installation's `wp-content/plugins/` directory.
-4. Install & Activate the plugin from the Plugins menu within the WordPress admin panel.
-5. Go to menu **WooCommerce > Settings > Payment > iPaymu Payment Gateway  > Manage**, fill the configuration fields.
+== Installation ==
 
-### Why choose iPaymu Payment Gateway?
+1. Upload the plugin folder to `/wp-content/plugins/`.
+2. Activate via **Plugins → Installed Plugins**.
+3. Open **WooCommerce → Settings → Payments → iPaymu**.
+4. Enter the required API credentials.
 
-Easy integration, there are many payment options, such as QRIS, Virtual Account, Credit Card, Direct Debit, Retail Indomaret / Alfamart, and others.
+== Frequently Asked Questions ==
 
-### Frequently Asked Questions
+= Do I need an iPaymu account? =
+Yes, VA and API Key are required.
 
-#### Does this require a iPaymu account?
+= Does this support HPOS? =
+Yes, full compatibility is declared.
 
-Yes! A iPaymu account, API Key and VA are required for this gateway to function.
+= Does this plugin support WooCommerce Blocks Checkout? =
+Yes.
 
-#### Does this require an SSL certificate?
+= Is SSL required? =
+Recommended for secure payment processing.
 
-An SSL certificate is recommended for additional safety and security for your customers.
+== Screenshots ==
 
-#### Where can I find documentation?
+1. Payment settings page
+2. Checkout payment method display
+3. Payment instruction screen
 
-For help setting up and configuring, please refer to our [user guide](https://ipaymu.com/api-collection)
+== Changelog ==
 
-#### Where can I get support or talk to other users?
+= 2.0.1 =
+* Add HPOS compatibility
+* Add WooCommerce Blocks support
+* Improve error handling
+* Fix expired_time bug
+* Align request format with API V2 sample
 
-If you get stuck, you can contact us via email to email to [support@ipaymu.com](mailto:support@ipaymu.com).
-## License
+== Upgrade Notice ==
 
-iPaymu&nbsp; Wordpress Payment Gateway Plugin is licensed under the GPL v3 or later.
-
-> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License, version 2, as published by the Free Software Foundation.
-
-> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA
-
-A copy of the license is included in the root of the plugin’s directory. The file is named `LICENSE`.
-
-## Important Notes
-
-### Licensing
-
-iPaymu&nbsp; Wordpress Payment Gateway Plugin is licensed under the GPL v2 or later; however, if you opt to use third-party code that is not compatible with v2, then you may need to switch to using code that is GPL v3 compatible.
-
-For reference, [here's a discussion](http://make.wordpress.org/themes/2013/03/04/licensing-note-apache-and-gpl/) that covers the Apache 2.0 License used by [Bootstrap](http://twitter.github.io/bootstrap/).
-
+= 2.0.1 =
+This version includes important compatibility updates for HPOS and Checkout Blocks.

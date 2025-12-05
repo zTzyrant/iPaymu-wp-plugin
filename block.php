@@ -5,11 +5,11 @@ use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodTyp
 final class Ipaymu_Blocks extends AbstractPaymentMethodType {
 
     private $gateway;
-    protected $name = 'ipaymu';// your payment gateway name
+    protected $name = 'ipaymu'; // payment gateway id
 
     public function initialize() {
         $this->settings = get_option( 'woocommerce_ipaymu_settings', [] );
-        $this->gateway = new WC_Gateway_iPaymu();
+        $this->gateway  = new WC_Gateway_iPaymu();
     }
 
     public function is_active() {
@@ -20,7 +20,7 @@ final class Ipaymu_Blocks extends AbstractPaymentMethodType {
 
         wp_register_script(
             'ipaymu-blocks-integration',
-            plugin_dir_url(__FILE__) . 'checkout.js',
+            plugin_dir_url( __FILE__ ) . 'checkout.js',
             [
                 'wc-blocks-registry',
                 'wc-settings',
@@ -28,23 +28,26 @@ final class Ipaymu_Blocks extends AbstractPaymentMethodType {
                 'wp-html-entities',
                 'wp-i18n',
             ],
-            null,
+            IPAYMU_VERSION,
             true
         );
-        if( function_exists( 'wp_set_script_translations' ) ) {            
-            wp_set_script_translations( 'ipaymu-blocks-integration');
-            
+
+        if ( function_exists( 'wp_set_script_translations' ) ) {
+            wp_set_script_translations( 'ipaymu-blocks-integration' );
         }
+
         return [ 'ipaymu-blocks-integration' ];
     }
 
     public function get_payment_method_data() {
+        $title       = isset( $this->settings['title'] ) ? $this->settings['title'] : 'Pembayaran iPaymu';
+        $description = isset( $this->settings['description'] ) ? $this->settings['description'] : 'Pembayaran melalui Virtual Account (VA), QRIS, Alfamart Indomaret, Kartu Kredit, Direct Debit, dan COD';
+
         return [
-            'title'       => 'Pembayaran iPaymu',
-            'description' => 'Pembayaran melalui Virtual Account (VA), QRIS, Alfamart Indomaret, Kartu Kredit, Direct Debit, dan COD',
-            'icon'        => plugins_url('/ipaymu_badge.png', __FILE__)
+            'title'       => $title,
+            'description' => $description,
+            'icon'        => plugins_url( '/ipaymu_badge.png', __FILE__ ),
         ];
     }
 
 }
-?>
